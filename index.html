@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cacería de regalos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d6b43">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f2f6f3;--card:#fff;--ink:#12281d;--mute:#55695e;--red:#c0392b;--green:#1d6b43;--onG:#fff;--gold:#f0b429;--line:#cfdcd3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2218;--card:#17301f;--ink:#f3efe6;--mute:#a9bdb0;--red:#d94a3b;--green:#5fcf95;--onG:#08170e;--gold:#ffc94d;--line:#2a4a36;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f2218;--card:#17301f;--ink:#f3efe6;--mute:#a9bdb0;--red:#d94a3b;--green:#5fcf95;--onG:#08170e;--gold:#ffc94d;--line:#2a4a36;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1,h2,.btn,.tabs button,.op,.big{font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+h1{font-size:1.65rem;text-align:center;margin:.2em 0 .1em;font-weight:600}
+h2{font-size:1.2rem;margin:0 0 .4em;font-weight:600}
+p{margin:.3em 0 .8em;color:var(--mute)}
+.hint{font-size:.85rem;color:var(--mute);text-align:center;margin:0 0 12px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:11px 8px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font-size:1rem;font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--green);border-color:var(--green);color:var(--onG)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:var(--red);color:#fff;font-size:1.1rem;font-weight:600;margin-top:10px;text-align:center;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px}
+textarea{resize:vertical;min-height:60px;margin-bottom:8px}
+.orow{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.orow input[type=radio]{width:22px;height:22px;accent-color:var(--green);flex:none}
+#dots{display:flex;justify-content:center;gap:6px;font-size:1.7rem;margin:6px 0 2px}
+.dot{filter:grayscale(1);opacity:.3}
+.dot.on{filter:none;opacity:1;animation:pop .5s ease-out}
+.vwrap{position:relative;aspect-ratio:3/4;max-height:58vh;width:100%;background:#000;border-radius:16px;overflow:hidden}
+video{width:100%;height:100%;object-fit:cover;display:block}
+.frame{position:absolute;inset:18% 14%;border:3px dashed var(--gold);border-radius:18px;pointer-events:none}
+.frame::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--gold);animation:sc 1.8s ease-in-out infinite alternate}
+@keyframes sc{to{top:100%}}
+.op{display:block;width:100%;text-align:left;padding:14px;margin-top:8px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:1.05rem;font-weight:500}
+.op.good{background:var(--green);border-color:var(--green);color:var(--onG)}
+.op.bad{background:var(--red);border-color:var(--red);color:#fff;opacity:.75}
+#qq{font-size:1.2rem;color:var(--ink);font-weight:500;margin:.2em 0 .6em}
+#cd{font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;font-size:1.3rem;font-weight:600;text-align:center;color:var(--red);margin-top:12px}
+.pop{animation:pop .45s ease-out}
+.shake{animation:sh .4s}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.qrc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.qr{background:#fff;padding:8px;border-radius:10px}
+.qr svg{display:block;width:100%;height:auto}
+.qrc strong{display:block;margin-top:6px;font-family:ui-rounded,sans-serif}
+.big{font-size:2rem;font-weight:600;line-height:1.2;text-align:center}
+#done{text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.95rem;z-index:40;max-width:90vw;text-align:center}
+#alert{position:fixed;inset:0;z-index:50;background:#b3261e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;animation:fl .7s infinite alternate}
+@keyframes fl{to{background:#1d6b43}}
+#alert .e{font-size:5rem}
+#alert .btn{background:#fff;color:#12281d;max-width:260px}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:45}
+.cf{position:absolute;top:-40px;animation:fall 2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.frame::after,.pop,.shake,.dot.on,.cf{animation:none}#alert{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>🎁 Cacería de regalos</h1>
+<p class="hint" id="net">Conectando…</p>
+<div class="tabs" role="tablist">
+  <button role="tab" id="t1" aria-selected="true">Jugar</button>
+  <button role="tab" id="t2" aria-selected="false">Crear QR</button>
+</div>
+
+<section id="play">
+  <div id="dots" aria-hidden="true"></div>
+  <p class="hint" id="count"></p>
+
+  <div class="card" id="start">
+    <h2>Encuentra las 6 pistas</h2>
+    <p>Busca los códigos QR escondidos. Cada pista es una pregunta: si aciertas, la cámara se vuelve a abrir. Si fallas, pierdes 60 segundos.</p>
+    <input type="text" id="name" maxlength="20" placeholder="Tu nombre" aria-label="Tu nombre">
+    <button class="btn" id="go">Abrir cámara</button>
+  </div>
+
+  <div id="cam" hidden>
+    <div class="vwrap"><video playsinline muted></video><div class="frame"></div></div>
+    <p class="hint" id="chint" style="margin-top:10px">Apunta la cámara a un código QR</p>
+    <label class="btn alt">📷 Tomar una foto del QR<input type="file" id="file" accept="image/*" capture="environment" hidden></label>
+  </div>
+
+  <div class="card" id="q" hidden>
+    <h2 id="qt"></h2>
+    <p id="qq"></p>
+    <div id="opts"></div>
+    <div id="cd" hidden></div>
+    <p class="hint" id="msg" style="margin-top:10px" aria-live="polite"></p>
+  </div>
+
+  <div class="card" id="done" hidden>
+    <div class="big">🏆 ¡Encontraste los 6 regalos!</div>
+    <button class="btn alt" id="again">Jugar otra vez</button>
+  </div>
+</section>
+
+<section id="make" hidden>
+  <div class="card">
+    <h2>Crea las preguntas</h2>
+    <p>Escribe cada pregunta con sus 4 opciones y marca con el círculo la respuesta correcta. Después genera los QR, descárgalos, imprímelos y escóndelos.</p>
+  </div>
+  <div id="forms"></div>
+  <button class="btn" id="gen">Generar los 6 QR</button>
+  <p class="hint" id="gmsg" aria-live="polite" style="margin-top:8px"></p>
+  <div class="cards" id="qrs"></div>
+  <button class="btn" id="sheet" hidden>Descargar hoja de QR (PNG)</button>
+  <button class="btn alt" id="reset">Reiniciar alerta y mi progreso</button>
+</section>
+</main>
+
+<div id="alert" hidden>
+  <div class="e">🚨</div>
+  <div class="big" id="atext"></div>
+  <button class="btn" id="aclose">Cerrar</button>
+</div>
+<div id="fx" aria-hidden="true"></div>
+<div id="toast" hidden></div>
+
+<script src="jsQR.js"></script>
+<script src="qrcode.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const ack=()=>{try{return localStorage.getItem('cr-ack')}catch(e){return null}};
+let S=load('cr-state',{name:'',done:[]});S.wrong=S.wrong||{};S.lock=S.lock||0;
+
+/* Sonidos y efectos */
+let ac;
+function play(seq,type){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t0=ac.currentTime;seq.forEach(([f,d,w])=>{const o=ac.createOscillator(),g=ac.createGain(),s=t0+w;o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.2,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d+.05)})}catch(e){}}
+const SND={found:[[660,.12,0],[880,.2,.1]],ok:[[523,.12,0],[659,.12,.1],[784,.12,.2],[1047,.3,.3]],bad:[[160,.3,0],[110,.35,.15]],win:[[523,.15,0],[659,.15,.15],[784,.15,.3],[1047,.2,.45],[784,.12,.7],[1047,.5,.85]]};
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+function confetti(){const em=['🎉','🎁','⭐','❄️','🎄'];for(let i=0;i<26;i++){const s=document.createElement('span');s.className='cf';s.textContent=em[i%5];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.4+'s';s.style.fontSize=18+Math.random()*18+'px';$('#fx').append(s);setTimeout(()=>s.remove(),2600)}}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2200)}
+
+/* Progreso */
+function dots(){const d=$('#dots');d.innerHTML='';for(let i=1;i<=6;i++){const s=document.createElement('span');s.textContent='🎁';s.className='dot'+(S.done.includes(i)?' on':'');d.append(s)}$('#count').textContent=S.done.length+' de 6 pistas';$('#go').textContent=S.done.length?'Seguir buscando':'Abrir cámara'}
+
+/* Cámara y escáner */
+let stream=null,scanning=false,cool=0;
+const vid=$('video'),cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+async function openCam(){
+  $('#start').hidden=true;$('#cam').hidden=false;$('#q').hidden=true;
+  if(stream){resume();return}
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    vid.srcObject=stream;await vid.play();resume();
+  }catch(e){$('.vwrap').hidden=true;$('#chint').textContent='No se pudo abrir la cámara aquí. Usa el botón de abajo para tomar una foto del QR.'}
+}
+function resume(){$('.vwrap').hidden=false;vid.play().catch(()=>{});$('#chint').textContent='Apunta la cámara a un código QR';if(!scanning){scanning=true;tick()}}
+function stopScan(){scanning=false;vid.pause()}
+function tick(){
+  if(!scanning)return;
+  if(vid.readyState>=2&&vid.videoWidth&&window.jsQR){
+    const k=Math.min(1,480/vid.videoWidth);cv.width=vid.videoWidth*k;cv.height=vid.videoHeight*k;
+    cx.drawImage(vid,0,0,cv.width,cv.height);
+    const im=cx.getImageData(0,0,cv.width,cv.height),c=jsQR(im.data,im.width,im.height,{inversionAttempts:'dontInvert'});
+    if(c&&c.data&&Date.now()>cool)handle(c.data);
+  }
+  if(scanning)setTimeout(tick,100);
+}
+function handle(t){
+  let o;try{o=JSON.parse(t)}catch(e){}
+  if(!o||o.g!=='NAV24'||!(o.i>=1&&o.i<=6)||!Array.isArray(o.o)||o.o.length!==4){cool=Date.now()+1500;toast('Ese código no es de esta cacería');return}
+  if(S.done.includes(o.i)){cool=Date.now()+2000;toast('Esa pista ya la encontraste');vib(80);return}
+  stopScan();$('.vwrap').hidden=true;play(SND.found);vib([60,40,60]);ask(o);
+}
+$('#file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const im=new Image();im.onload=()=>{
+    const k=Math.min(1,1000/Math.max(im.width,im.height));cv.width=im.width*k;cv.height=im.height*k;
+    cx.drawImage(im,0,0,cv.width,cv.height);
+    const d=cx.getImageData(0,0,cv.width,cv.height),c=window.jsQR&&jsQR(d.data,d.width,d.height);
+    URL.revokeObjectURL(im.src);
+    c?handle(c.data):toast('No encontré un QR en esa foto');
+  };im.src=URL.createObjectURL(f);e.target.value='';
+};
+
+/* Pregunta */
+let cdT=null;const lockLeft=()=>Math.max(0,Math.ceil((S.lock-Date.now())/1000));
+function ask(o){
+  const q=$('#q');q.hidden=false;q.className='card pop';
+  $('#qt').textContent='Pista '+o.i;$('#qq').textContent=o.q;$('#msg').textContent='';
+  const box=$('#opts');box.innerHTML='';const wr=S.wrong[o.i]||(S.wrong[o.i]=[]),btns=[];const refresh=()=>{const n=lockLeft(),cd=$('#cd');btns.forEach((b,k)=>{b.disabled=wr.includes(k)||n>0});if(n>0){cd.hidden=false;cd.textContent='⏳ Espera '+n+' s para volver a intentar'}else{if(!cd.hidden)$('#msg').textContent='Ya puedes intentar otra vez.';cd.hidden=true;clearInterval(cdT)}};setTimeout(()=>{clearInterval(cdT);refresh();if(lockLeft()>0)cdT=setInterval(refresh,1000)},0);
+  o.o.forEach((txt,k)=>{
+    const b=document.createElement('button');b.className='op'+(wr.includes(k)?' bad':'');b.textContent=txt;btns.push(b);
+    b.onclick=()=>{
+      if(lockLeft()>0)return;if(k===o.c){
+        b.classList.add('good');box.querySelectorAll('button').forEach(x=>x.disabled=true);
+        play(SND.ok);vib(120);confetti();
+        S.done.push(o.i);store('cr-state',S);dots();
+        $('#msg').textContent=S.done.length<6?'¡Correcto! La cámara se abre de nuevo…':'¡Correcto!';
+        setTimeout(()=>{if(S.done.length>=6)win();else{q.hidden=true;resume()}},1500);
+      }else{
+        b.classList.add('bad');wr.push(k);S.lock=Date.now()+60000;store('cr-state',S);play(SND.bad,'sawtooth');vib([200]);clearInterval(cdT);refresh();cdT=setInterval(refresh,1000);
+        q.classList.remove('shake');void q.offsetWidth;q.classList.add('shake');
+        $('#msg').textContent='Esa no es. Pierdes 60 segundos.';
+      }
+    };box.append(b);
+  });
+}
+
+/* Ganar y alerta compartida */
+let ref=null,myT=0,curT='';
+function win(){
+  $('#q').hidden=true;$('#cam').hidden=true;$('#done').hidden=false;
+  play(SND.win);vib([100,60,100,60,300]);confetti();
+  myT=Date.now();
+  sendWin({name:S.name||'Un jugador',t:myT}).catch(()=>{$('#net').textContent='No se pudo avisar a los demás dispositivos'});
+  showAlert({name:S.name||'Un jugador',t:myT});
+}
+function showAlert(d){
+  curT=String(d.t);
+  $('#atext').textContent=d.t===myT?'¡Ganaste! Encontraste los 6 regalos':(d.name||'Alguien')+' encontró los 6 regalos';
+  $('#alert').hidden=false;play(SND.win);vib([300,100,300]);
+}
+$('#aclose').onclick=()=>{try{localStorage.setItem('cr-ack',curT)}catch(e){}$('#alert').hidden=true};
+/* Alerta compartida: ntfy.sh, sin cuentas */
+const NT='https://ntfy.sh/cr-nav24-c50b1247';
+const sendWin=d=>fetch(NT,{method:'POST',body:JSON.stringify(d)});
+try{
+  const es=new EventSource(NT+'/sse?since=30m');
+  es.onopen=()=>{$('#net').textContent='Alerta compartida activa'};
+  es.onerror=()=>{$('#net').textContent='Sin conexión compartida'};
+  es.onmessage=e=>{try{
+    const m=JSON.parse(e.data);if(m.event!=='message')return;
+    const d=JSON.parse(m.message);
+    if(!d||!d.t||String(d.t)===curT||String(d.t)===ack()||Date.now()-d.t>1800000)return;
+    showAlert(d);
+  }catch(x){}};
+}catch(e){}
+setTimeout(()=>{if($('#net').textContent==='Conectando…')$('#net').textContent='Jugando sin conexión compartida (la alerta solo sonará en este celular)'},10000);
+const DL={save:({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return Promise.resolve()}};
+
+/* Pestañas */
+function tab(n){
+  $('#play').hidden=n!==1;$('#make').hidden=n!==2;
+  $('#t1').setAttribute('aria-selected',n===1);$('#t2').setAttribute('aria-selected',n===2);
+  if(n===2)stopScan();else if(stream&&!$('#cam').hidden&&$('#q').hidden)resume();
+}
+$('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);
+
+$('#name').value=S.name||'';
+$('#go').onclick=()=>{S.name=$('#name').value.trim();store('cr-state',S);play([[440,.05,0]]);openCam()};
+$('#again').onclick=()=>{S.done=[];S.wrong={};S.lock=0;store('cr-state',S);dots();$('#done').hidden=true;$('#start').hidden=false};
+
+/* Creador de QR */
+const SAMPLE=[
+ {q:'¿Cómo se llama el reno de la nariz roja?',o:['Cupido','Cometa','Rodolfo','Trueno'],c:2},
+ {q:'¿En qué país nació la tradición del árbol de Navidad?',o:['México','Alemania','Japón','Brasil'],c:1},
+ {q:'¿Cuántos renos jalan el trineo de Santa, sin contar a Rodolfo?',o:['6','10','12','8'],c:3},
+ {q:'¿Qué personaje verde quiso robarse la Navidad?',o:['El Grinch','Shrek','Hulk','Yoda'],c:0},
+ {q:'¿Qué se cuelga en la chimenea para recibir regalos?',o:['Un sombrero','Una bufanda','Un calcetín','Una bota de lluvia'],c:2},
+ {q:'¿En qué fecha es la Nochebuena?',o:['25 de diciembre','24 de diciembre','31 de diciembre','6 de enero'],c:1}
+];
+let M=load('cr-make',null);if(!Array.isArray(M)||M.length!==6)M=SAMPLE;
+(function form(){
+  const box=$('#forms');
+  M.forEach((m,i)=>{
+    const c=document.createElement('div');c.className='card';
+    const h=document.createElement('h2');h.textContent='Pista '+(i+1);
+    const t=document.createElement('textarea');t.value=m.q;t.setAttribute('aria-label','Pregunta de la pista '+(i+1));t.oninput=()=>{m.q=t.value;store('cr-make',M)};
+    c.append(h,t);
+    m.o.forEach((o,k)=>{
+      const r=document.createElement('label');r.className='orow';
+      const rd=document.createElement('input');rd.type='radio';rd.name='c'+i;rd.checked=m.c===k;rd.setAttribute('aria-label','Respuesta correcta '+(k+1));rd.onchange=()=>{m.c=k;store('cr-make',M)};
+      const tx=document.createElement('input');tx.type='text';tx.value=o;tx.maxLength=60;tx.setAttribute('aria-label','Opción '+(k+1)+' de la pista '+(i+1));tx.oninput=()=>{m.o[k]=tx.value;store('cr-make',M)};
+      r.append(rd,tx);c.append(r);
+    });
+    box.append(c);
+  });
+})();
+let QRS=[];
+$('#gen').onclick=()=>{
+  const out=$('#qrs'),msg=$('#gmsg');out.innerHTML='';msg.textContent='';QRS=[];$('#sheet').hidden=true;
+  const bad=M.findIndex(m=>!m.q.trim()||m.o.some(o=>!o.trim()));
+  if(bad>=0){msg.textContent='Falta completar la pregunta o alguna opción de la pista '+(bad+1)+'.';return}
+  if(!window.qrcode){msg.textContent='No cargó el generador de QR. Revisa la conexión e intenta otra vez.';return}
+  qrcode.stringToBytes=s=>Array.from(new TextEncoder().encode(s));
+  try{
+    M.forEach((m,i)=>{
+      const q=qrcode(0,'L');q.addData(JSON.stringify({g:'NAV24',i:i+1,q:m.q.trim(),o:m.o.map(x=>x.trim()),c:m.c}));q.make();QRS.push(q);
+      const d=document.createElement('div');d.className='qrc';
+      const w=document.createElement('div');w.className='qr';w.innerHTML=q.createSvgTag(4,2);
+      const s=document.createElement('strong');s.textContent='Pista '+(i+1);
+      d.append(w,s);out.append(d);
+    });
+  }catch(e){QRS=[];out.innerHTML='';msg.textContent='Una pista quedó muy larga para el QR. Acórtala e intenta otra vez.';return}
+  msg.textContent=DL?'Listo. Descarga la hoja, imprímela y esconde cada QR.':'Listo. Aquí no hay descarga: usa Exportar → PDF en la página del artefacto.';
+  $('#sheet').hidden=!DL;
+};
+$('#sheet').onclick=()=>{
+  const W=1200,H=1700,c=document.createElement('canvas');c.width=W;c.height=H;
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.textAlign='center';
+  QRS.forEach((q,i)=>{
+    const x=60+(i%2)*580,y=60+Math.floor(i/2)*540,n=q.getModuleCount(),cell=Math.floor(480/(n+4)),sz=cell*(n+4),ox=x+(520-sz)/2,oy=y+44;
+    g.fillStyle='#12281d';g.font='600 38px ui-rounded,sans-serif';g.fillText('Pista '+(i+1),x+260,y+34);
+    g.fillStyle='#000';
+    for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect(ox+(k+2)*cell,oy+(r+2)*cell,cell,cell);
+  });
+  c.toBlob(b=>{DL.save({filename:'pistas-qr-nochebuena.png',data:b}).catch(e=>{if(e&&e.code!=='declined')toast('No se pudo descargar')})},'image/png');
+};
+let armed=false;
+$('#reset').onclick=async()=>{
+  const b=$('#reset');
+  if(!armed){armed=true;b.textContent='Toca otra vez para confirmar';setTimeout(()=>{armed=false;b.textContent='Reiniciar alerta y mi progreso'},4000);return}
+  armed=false;b.textContent='Reiniciar alerta y mi progreso';S.wrong={};S.lock=0;
+  S.done=[];store('cr-state',S);dots();$('#done').hidden=true;
+  try{localStorage.removeItem('cr-ack')}catch(e){}
+  
+  toast('Listo, todo reiniciado');
+};
+
+dots();
+if(S.done.length>=6){$('#start').hidden=true;$('#done').hidden=false}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
