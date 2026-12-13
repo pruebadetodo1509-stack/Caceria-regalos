@@ -112,6 +112,7 @@ video{width:100%;height:100%;object-fit:cover;display:block}
     <h2>Crea las preguntas</h2>
     <p>Escribe cada pregunta con sus 4 opciones y marca con el círculo la respuesta correcta. Después genera los QR, descárgalos, imprímelos y escóndelos.</p>
   </div>
+  <button class="btn alt" id="clr" style="margin:0 0 12px">Borrar todas las preguntas</button>
   <div id="forms"></div>
   <button class="btn" id="gen">Generar los 6 QR</button>
   <p class="hint" id="gmsg" aria-live="polite" style="margin-top:8px"></p>
@@ -258,36 +259,39 @@ $('#go').onclick=()=>{S.name=$('#name').value.trim();store('cr-state',S);play([[
 $('#again').onclick=()=>{S.done=[];S.wrong={};S.lock=0;store('cr-state',S);dots();$('#done').hidden=true;$('#start').hidden=false};
 
 /* Creador de QR */
-const SAMPLE=[
- {q:'¿Cómo se llama el reno de la nariz roja?',o:['Cupido','Cometa','Rodolfo','Trueno'],c:2},
- {q:'¿En qué país nació la tradición del árbol de Navidad?',o:['México','Alemania','Japón','Brasil'],c:1},
- {q:'¿Cuántos renos jalan el trineo de Santa, sin contar a Rodolfo?',o:['6','10','12','8'],c:3},
- {q:'¿Qué personaje verde quiso robarse la Navidad?',o:['El Grinch','Shrek','Hulk','Yoda'],c:0},
- {q:'¿Qué se cuelga en la chimenea para recibir regalos?',o:['Un sombrero','Una bufanda','Un calcetín','Una bota de lluvia'],c:2},
- {q:'¿En qué fecha es la Nochebuena?',o:['25 de diciembre','24 de diciembre','31 de diciembre','6 de enero'],c:1}
-];
-let M=load('cr-make',null);if(!Array.isArray(M)||M.length!==6)M=SAMPLE;
-(function form(){
-  const box=$('#forms');
+const BLANK=()=>Array.from({length:6},()=>({q:'',o:['','','',''],c:-1}));
+let M=load('cr-make',null);if(!Array.isArray(M)||M.length!==6)M=BLANK();
+function form(){
+  const box=$('#forms');box.innerHTML='';
   M.forEach((m,i)=>{
     const c=document.createElement('div');c.className='card';
     const h=document.createElement('h2');h.textContent='Pista '+(i+1);
-    const t=document.createElement('textarea');t.value=m.q;t.setAttribute('aria-label','Pregunta de la pista '+(i+1));t.oninput=()=>{m.q=t.value;store('cr-make',M)};
+    const t=document.createElement('textarea');t.value=m.q;t.placeholder='Escribe la pregunta';t.setAttribute('aria-label','Pregunta de la pista '+(i+1));t.oninput=()=>{m.q=t.value;store('cr-make',M)};
     c.append(h,t);
     m.o.forEach((o,k)=>{
       const r=document.createElement('label');r.className='orow';
       const rd=document.createElement('input');rd.type='radio';rd.name='c'+i;rd.checked=m.c===k;rd.setAttribute('aria-label','Respuesta correcta '+(k+1));rd.onchange=()=>{m.c=k;store('cr-make',M)};
-      const tx=document.createElement('input');tx.type='text';tx.value=o;tx.maxLength=60;tx.setAttribute('aria-label','Opción '+(k+1)+' de la pista '+(i+1));tx.oninput=()=>{m.o[k]=tx.value;store('cr-make',M)};
+      const tx=document.createElement('input');tx.type='text';tx.value=o;tx.placeholder='Opción '+(k+1);tx.maxLength=60;tx.setAttribute('aria-label','Opción '+(k+1)+' de la pista '+(i+1));tx.oninput=()=>{m.o[k]=tx.value;store('cr-make',M)};
       r.append(rd,tx);c.append(r);
     });
     box.append(c);
   });
-})();
+}
+form();
 let QRS=[];
+let clrArmed=false;
+$('#clr').onclick=()=>{
+  const b=$('#clr');
+  if(!clrArmed){clrArmed=true;b.textContent='Toca otra vez para borrar todo';setTimeout(()=>{clrArmed=false;b.textContent='Borrar todas las preguntas'},4000);return}
+  clrArmed=false;b.textContent='Borrar todas las preguntas';
+  M=BLANK();store('cr-make',M);form();
+  $('#qrs').innerHTML='';$('#gmsg').textContent='';$('#sheet').hidden=true;QRS=[];
+  toast('Todo borrado');
+};
 $('#gen').onclick=()=>{
   const out=$('#qrs'),msg=$('#gmsg');out.innerHTML='';msg.textContent='';QRS=[];$('#sheet').hidden=true;
-  const bad=M.findIndex(m=>!m.q.trim()||m.o.some(o=>!o.trim()));
-  if(bad>=0){msg.textContent='Falta completar la pregunta o alguna opción de la pista '+(bad+1)+'.';return}
+  const bad=M.findIndex(m=>!m.q.trim()||m.o.some(o=>!o.trim())||m.c<0);
+  if(bad>=0){msg.textContent='Falta la pregunta, alguna opción o marcar la respuesta correcta de la pista '+(bad+1)+'.';return}
   if(!window.qrcode){msg.textContent='No cargó el generador de QR. Revisa la conexión e intenta otra vez.';return}
   qrcode.stringToBytes=s=>Array.from(new TextEncoder().encode(s));
   try{
