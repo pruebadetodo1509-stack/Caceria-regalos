@@ -6,4 +6,4 @@
 4. En 1 o 2 minutos el enlace queda en https://TU-USUARIO.github.io/caceria-regalos/
 5. Ábrelo en el celular. iPhone (Safari): Compartir > Agregar a pantalla de inicio. Android (Chrome): menú de tres puntos > Instalar app.
 
-Para actualizar, sube de nuevo index.html con el mismo nombre y reemplaza el anterior.
+Para actualizar, sube de nuevo los archivos que cambien con el mismo nombre y reemplaza los anteriores.
