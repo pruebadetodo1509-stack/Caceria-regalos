@@ -1,0 +1,6 @@
+{
+  "name": "Cacería de Regalos – Nochebuena",
+  "description": "Juego multijugador navideño con códigos QR, alarma compartida, eventos sorpresa y proyecto Android listo con Capacitor.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
