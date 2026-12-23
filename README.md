@@ -1,11 +1,20 @@
-# Cacería de regalos
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-1. En github.com toca New repository. Nombre: caceria-regalos. Público. Create repository.
-2. Dentro del repositorio: Add file > Upload files. Sube todos los archivos de esta carpeta (index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, jsQR.js, qrcode.js, mountains.woff2 y OFL.txt) y toca Commit changes.
-3. Settings > Pages > Source: Deploy from a branch > main / (root) > Save.
-4. En 1 o 2 minutos el enlace queda en https://TU-USUARIO.github.io/caceria-regalos/
-5. Ábrelo en el celular. iPhone (Safari): Compartir > Agregar a pantalla de inicio. Android (Chrome): botón de instalar de la app o menú de tres puntos > Instalar app.
+# Run and deploy your AI Studio app
 
-Para actualizar, sube de nuevo los archivos que cambien con el mismo nombre y reemplaza los anteriores.
+This contains everything you need to run your app locally.
 
-La tipografía Mountains of Christmas es de código abierto (licencia OFL, ver OFL.txt).
+View your app in AI Studio: https://ai.studio/apps/d875f7e5-c8e8-42c7-bff0-51be95e8c710
+
+## Run Locally
+
+**Prerequisites:**  Node.js
+
+
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`

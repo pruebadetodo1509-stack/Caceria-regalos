@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "Cacería de Regalos – Nochebuena",
+  "short_name": "Cacería",
+  "description": "Juego multijugador de Nochebuena con códigos QR, alarma compartida y eventos sorpresa.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#163b2e",
+  "theme_color": "#163b2e",
+  "lang": "es",
+  "categories": ["games", "entertainment"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
